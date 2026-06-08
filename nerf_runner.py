@@ -1485,9 +1485,18 @@ class NerfRunner:
 
     tex_image = torch.zeros((tex_res,tex_res,3)).cuda().float()
     weight_tex_image = torch.zeros(tex_image.shape[:-1]).cuda().float()
-    mesh.merge_vertices()
-    mesh.remove_duplicate_faces()
-    mesh = mesh.unwrap()
+    mesh.merge_vertices(digits_vertex=6)
+    if hasattr(mesh, 'remove_duplicate_faces'):
+      mesh.remove_duplicate_faces()
+    mesh.remove_unreferenced_vertices()
+    if hasattr(mesh, 'unwrap'):
+      mesh = mesh.unwrap()
+    else:
+    # trimesh 4.x 替代：使用 xatlas 进行 UV 展开
+      import xatlas
+      vmapping, indices, uvs = xatlas.parametrize(mesh.vertices, mesh.faces)
+    # 重建 mesh 并附加 UV
+      mesh = trimesh.Trimesh(vertices=mesh.vertices[vmapping], faces=indices, visual=trimesh.visual.TextureVisuals(uv=uvs))
     H,W = tex_image.shape[:2]
     uvs_tex = (mesh.visual.uv*np.array([W-1,H-1]).reshape(1,2))    #(n_V,2)
 

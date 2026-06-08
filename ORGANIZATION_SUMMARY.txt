@@ -1,0 +1,154 @@
+================================================================================
+BundleSDF 工程文件整理完成报告
+================================================================================
+
+整理日期: 2026-05-20
+整理内容: 项目结构优化与文档统一
+
+================================================================================
+1. 新建文件夹
+================================================================================
+
+✓ evaluation/
+  - 位置: /home/ywl/BundleSDF/evaluation/
+  - 用途: 集中所有点云评估、配准与比较脚本
+  - 包含文件: 7 个脚本
+    • evaluate_point_cloud.py    - 核心评估工具（支持多种配准算法）
+    • plot_metrics.py             - 论文质量指标可视化
+    • compare_schemes.py          - 重建方案对比分析
+    • refine_and_evaluate.py      - 点云细化与评估
+    • evaluation_examples.py      - 使用示例和案例
+    • diagnose_clouds.py          - 点云诊断工具
+    • simple_scheme_comparison.py - 简单方案对比
+
+✓ tools_utilities/
+  - 位置: /home/ywl/BundleSDF/tools_utilities/
+  - 用途: 集中所有通用工具和辅助脚本
+  - 包含文件: 8 个脚本
+    • mesh_to_pointcloud.py       - 网格转点云采样工具
+    • segment_images.py           - 图像分割工具
+    • segmentation_utils.py       - 分割工具库
+    • generate_pose_from_csv.py   - 姿态数据处理
+    • deep_diagnose.py            - 深度诊断工具
+    • scheme_a_bilateral_poisson.py  - Poisson 重建方案
+    • scheme_b_local_icp.py          - 局部 ICP 优化方案
+    • scheme_c_island_pruning.py     - 岛屿剪枝方案
+
+================================================================================
+2. 删除的说明文档（11 个 .md 文件）
+================================================================================
+
+✗ DIAGNOSTIC_SUMMARY.md          - 诊断总结文档
+✗ EVALUATION_CHECKLIST.md        - 评估检查清单
+✗ EVALUATION_GUIDE.md            - 评估指南
+✗ INDEX.md                       - 索引页面
+✗ PAPER_TEMPLATES.md            - 论文模板
+✗ PAPER_VISUALIZATION_GUIDE.md  - 论文可视化指南
+✗ QUICK_REFERENCE.md            - 快速参考
+✗ README_CN.md                  - 中文说明（原版）
+✗ SCALE_FIX_GUIDE.md            - 尺度修复指南
+✗ START_HERE.md                 - 快速开始指南
+✗ UPGRADE_SUMMARY.md            - 升级总结
+
+替代文件: README.md (新建的统一说明文档)
+
+================================================================================
+3. 核心脚本保留位置（根目录）
+================================================================================
+
+✓ 主程序与配置
+  • bundlesdf.py      - 主程序入口
+  • nerf_runner.py    - NeRF 模型训练与推理
+  • gui.py            - 可视化交互界面
+  • config.yml        - 配置文件
+
+✓ 运行脚本
+  • run.sh                - 主运行脚本
+  • run_ho3d.py          - HO3D 数据集脚本
+  • run_custom.py        - 自定义运行脚本
+  • run_custom_left.py   - 左视图自定义脚本
+  • benchmark_ho3d.py    - 基准测试脚本
+
+✓ 工具库
+  • Utils.py          - 通用工具库
+  • tool.py           - 工具函数集
+  • nerf_helpers.py   - NeRF 辅助函数
+  • loftr_wrapper.py  - LoFTR 特征匹配封装
+  • offscreen_renderer.py - 离屏渲染
+
+✓ 系统脚本
+  • verify_system.sh  - 系统验证脚本
+  • build.sh         - 编译脚本
+
+================================================================================
+4. 项目结构总览
+================================================================================
+
+BundleSDF/
+├── README.md                    ← 新统一说明文档
+├── LICENSE.txt                  ← 许可证
+├── config.yml                   ← 主配置
+│
+├── [核心脚本] - 根目录
+│   ├── bundlesdf.py, nerf_runner.py, gui.py 等
+│
+├── [点云评估] - evaluation/
+│   ├── evaluate_point_cloud.py (74KB - 核心)
+│   ├── plot_metrics.py, compare_schemes.py 等
+│
+├── [工具脚本] - tools_utilities/
+│   ├── mesh_to_pointcloud.py, segment_images.py
+│   ├── generate_pose_from_csv.py, deep_diagnose.py 等
+│
+├── [依赖库]
+│   ├── BundleTrack/, kaolin/, pytorch3d/
+│   ├── opencv/, pcl/, mycuda/ 等
+│
+├── [数据目录]
+│   ├── data/, results/, gt/, pred/, out/ 等
+│
+└── [其他]
+    ├── docker/, .venv/, __pycache__ 等
+
+================================================================================
+5. 使用指南快速查阅
+================================================================================
+
+✓ 点云质量评估: 查看 README.md - "点云评估工具" 章节
+  python evaluation/evaluate_point_cloud.py --pred [...] --gt [...]
+
+✓ 生成论文图表: 查看 README.md - "工具说明" 章节
+  python evaluation/plot_metrics.py --metrics [...] --output [...]
+
+✓ 网格转点云: 查看 README.md - "网格和点云转换" 章节
+  python tools_utilities/mesh_to_pointcloud.py --input [...] --output [...]
+
+✓ 数据预处理: 查看 tools_utilities/ 中各脚本的头部注释
+
+================================================================================
+6. 统计数据
+================================================================================
+
+总脚本数:          34 个 Python 脚本
+  - 根目录:        13 个
+  - evaluation/:   7 个
+  - tools_utilities/: 8 个
+  - tools/:        6 个（其他保留脚本）
+
+删除文件:          11 个 .md 文档
+创建新文件:        1 个 README.md (统一文档)
+创建新文件夹:      2 个 (evaluation, tools_utilities)
+
+项目清晰度:        ↑ 大幅提升
+维护复杂度:        ↓ 显著降低
+
+================================================================================
+7. 后续建议
+================================================================================
+
+• 建议在各文件夹创建 __init__.py，便于模块导入
+• 建议检查脚本中的导入路径，确保能正确引入工具
+• 建议定期更新 README.md 中的使用示例
+• tools/ 文件夹已清空，可删除或保留作为备份
+
+================================================================================

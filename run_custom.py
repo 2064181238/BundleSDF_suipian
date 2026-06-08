@@ -15,7 +15,7 @@ sys.path.append(code_dir)
 from segmentation_utils import Segmenter
 
 
-def run_one_video(video_dir='/home/bowen/debug/2022-11-18-15-10-24_milk', out_folder='/home/bowen/debug/bundlesdf_2022-11-18-15-10-24_milk/', use_segmenter=False, use_gui=False):
+def run_one_video(video_dir='/home/ywl/3dcv/paper/simulation/IBEX_orbit_45deg_right_back/', out_folder='/home/ywl/3dcv/paper/simulation/IBEX_orbit_45deg_right_back/results', use_segmenter=False, use_gui=True):
   set_seed(0)
 
   os.system(f'rm -rf {out_folder} && mkdir -p {out_folder}')
@@ -24,6 +24,7 @@ def run_one_video(video_dir='/home/bowen/debug/2022-11-18-15-10-24_milk', out_fo
   cfg_bundletrack['SPDLOG'] = int(args.debug_level)
   cfg_bundletrack['depth_processing']["percentile"] = 95
   cfg_bundletrack['erode_mask'] = 3
+  cfg_bundletrack['depth_processing']['zfar'] = 10.0
   cfg_bundletrack['debug_dir'] = out_folder+'/'
   cfg_bundletrack['bundle']['max_BA_frames'] = 10
   cfg_bundletrack['bundle']['max_optimized_feature_loss'] = 0.03
@@ -34,7 +35,7 @@ def run_one_video(video_dir='/home/bowen/debug/2022-11-18-15-10-24_milk', out_fo
   cfg_bundletrack['feature_corres']['map_points'] = True
   cfg_bundletrack['feature_corres']['resize'] = 400
   cfg_bundletrack['feature_corres']['rematch_after_nerf'] = True
-  cfg_bundletrack['keyframe']['min_rot'] = 5
+  cfg_bundletrack['keyframe']['min_rot'] = 10
   cfg_bundletrack['ransac']['inlier_dist'] = 0.01
   cfg_bundletrack['ransac']['inlier_normal_angle'] = 20
   cfg_bundletrack['ransac']['max_trans_neighbor'] = 0.02
@@ -74,18 +75,25 @@ def run_one_video(video_dir='/home/bowen/debug/2022-11-18-15-10-24_milk', out_fo
     color = cv2.imread(color_file)
     H0, W0 = color.shape[:2]
     depth = reader.get_depth(i)
+    depth = depth.astype(np.float32)   # <-- 加上这行
     H,W = depth.shape[:2]
     color = cv2.resize(color, (W,H), interpolation=cv2.INTER_NEAREST)
     depth = cv2.resize(depth, (W,H), interpolation=cv2.INTER_NEAREST)
-
+    #depth[depth > 3.0] = 0  # 把超过3米的视为无效
     if i==0:
       mask = reader.get_mask(0)
       mask = cv2.resize(mask, (W,H), interpolation=cv2.INTER_NEAREST)
       if use_segmenter:
         mask = segmenter.run(color_file.replace('rgb','masks'))
+        if mask.ndim == 3:
+          mask = cv2.cvtColor(mask, cv2.COLOR_BGR2GRAY)
+        mask = cv2.resize(mask, (W,H), interpolation=cv2.INTER_NEAREST)
     else:
       if use_segmenter:
         mask = segmenter.run(color_file.replace('rgb','masks'))
+        if mask.ndim == 3:
+          mask = cv2.cvtColor(mask, cv2.COLOR_BGR2GRAY)
+        mask = cv2.resize(mask, (W,H), interpolation=cv2.INTER_NEAREST)
       else:
         mask = reader.get_mask(i)
         mask = cv2.resize(mask, (W,H), interpolation=cv2.INTER_NEAREST)
@@ -210,8 +218,8 @@ def draw_pose():
 if __name__=="__main__":
   parser = argparse.ArgumentParser()
   parser.add_argument('--mode', type=str, default="run_video", help="run_video/global_refine/draw_pose")
-  parser.add_argument('--video_dir', type=str, default="/home/bowen/debug/2022-11-18-15-10-24_milk/")
-  parser.add_argument('--out_folder', type=str, default="/home/bowen/debug/bundlesdf_2022-11-18-15-10-24_milk")
+  parser.add_argument('--video_dir', type=str, default="/home/ywl/3dcv/paper/xiaorong/left/frames/weixing_frames/")
+  parser.add_argument('--out_folder', type=str, default="/home/ywl/3dcv/paper/xiaorong/left/frame/weixing_frames/results")
   parser.add_argument('--use_segmenter', type=int, default=0)
   parser.add_argument('--use_gui', type=int, default=1)
   parser.add_argument('--stride', type=int, default=1, help='interval of frames to run; 1 means using every frame')

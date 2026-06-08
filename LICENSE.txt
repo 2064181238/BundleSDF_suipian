@@ -64,7 +64,7 @@ copy of this License.
     immediately.
 
     3.5 Trademarks. This License does not grant any rights to use any
-    Licensor�s or its affiliates� names, logos, or trademarks, except
+    Licensor�s or its affiliates� names, logos, or trademarks, except
     as necessary to reproduce the notices described in this License.
 
     3.6 Termination. If you violate any term of this License, then your
@@ -92,3 +92,8 @@ COMMERCIAL DAMAGES OR LOSSES), EVEN IF THE LICENSOR HAS BEEN ADVISED OF
 THE POSSIBILITY OF SUCH DAMAGES.
 
 =======================================================================
+
+通过节点域名连接:
+frp-gap.com:62794
+或使用节点 IP 连接 (不推荐):
+119.84.246.218:62794

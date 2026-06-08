@@ -141,3 +141,26 @@ data/
 logs/
 !BundleTrack/XMem/inference/data
 run_used.yml
+
+results
+weights
+# External dependencies (large sub-repos with .git)
+kaolin/
+opencv/
+pcl/
+pytorch3d/
+
+# IDE settings
+.vscode/
+
+# Output directories
+out/
+
+# Build directories (cover mycuda/build, etc.)
+**/build/
+
+# Spurious files from command-line typos
+--gt
+--out
+--pread
+--pred

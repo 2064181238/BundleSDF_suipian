@@ -133,5 +133,13 @@
     "__mutex_base": "cpp",
     "__node_handle": "cpp",
     "locale": "cpp"
+  },
+  "python-envs.defaultEnvManager": "ms-python.python:conda",
+  "python-envs.defaultPackageManager": "ms-python.python:conda",
+  "chat.tools.terminal.autoApprove": {
+    "/^cd /home/ywl/BundleSDF && conda run -n bundlesdf python -c \"\nimport open3d as o3d\nimport numpy as np\n\n# 手动测试缩放\npred_path = '/home/ywl/3dcv/paper/xiaorong/del_sam/huojian/final/nerf/naive_fusion\\.ply'\npcd = o3d\\.io\\.read_point_cloud\\(pred_path\\)\npts = np\\.asarray\\(pcd\\.points\\)\n\nprint\\('Before scale:'\\)\nprint\\(f'  Bbox diag: \\{np\\.linalg\\.norm\\(pts\\.max\\(axis=0\\) - pts\\.min\\(axis=0\\)\\):\\.6f\\}'\\)\n\n# 缩放\npcd\\.scale\\(1\\.0 / 520\\.0254, center=np\\.zeros\\(3\\)\\)\npts_scaled = np\\.asarray\\(pcd\\.points\\)\n\nprint\\('After scale\\(1/520\\):'\\)\nprint\\(f'  Bbox diag: \\{np\\.linalg\\.norm\\(pts_scaled\\.max\\(axis=0\\) - pts_scaled\\.min\\(axis=0\\)\\):\\.6f\\}'\\)\n\"\n$/": {
+      "approve": true,
+      "matchCommandLine": true
+    }
   }
 }
